@@ -1,0 +1,42 @@
+format_switch,accept,received_type,received_bytes
+Automatic,,image/jpeg,5878644
+Automatic,image/*,image/jpeg,5878644
+Automatic,"image/*,image/heic",image/jpeg,5878644
+Automatic,"image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic",image/jpeg,5878644
+Automatic,image/webp,image/jpeg,5878644
+Automatic,image/jpeg,image/jpeg,5878644
+Automatic,"image/jpeg,image/png",image/jpeg,5878644
+Automatic,".jpg,.png",image/jpeg,5878644
+Automatic,"image/jpeg,image/png,image/webp",image/jpeg,5878644
+Automatic,"image/jpeg,image/png,image/heic",image/jpeg,5878644
+Automatic,image/png,image/jpeg,5878644
+Automatic,"image/png,image/jpeg",image/jpeg,5878644
+Automatic,image/heic,image/jpeg,5878644
+Automatic,"image/heic,image/jpeg",image/jpeg,5878644
+Automatic,image/avif,image/jpeg,5878644
+Most Compatible,,image/jpeg,5878644
+Most Compatible,image/*,image/jpeg,5878644
+Most Compatible,"image/*,image/heic",image/jpeg,5878644
+Most Compatible,"image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic",image/jpeg,5878644
+Most Compatible,image/webp,image/jpeg,5878644
+Most Compatible,image/jpeg,image/jpeg,5878644
+Most Compatible,"image/jpeg,image/png",image/jpeg,5878644
+Most Compatible,".jpg,.png",image/jpeg,5878644
+Most Compatible,"image/jpeg,image/png,image/webp",image/jpeg,5878644
+Most Compatible,"image/jpeg,image/png,image/heic",image/jpeg,5878644
+Most Compatible,image/png,image/jpeg,5878644
+Most Compatible,"image/png,image/jpeg",image/jpeg,5878644
+Most Compatible,image/heic,image/jpeg,5878644
+Most Compatible,"image/heic,image/jpeg",image/jpeg,5878644
+Most Compatible,image/avif,image/jpeg,5878644
+Current,,image/heic,4174264
+Current,image/jpeg,image/heic,4174264
+Current,"image/jpeg,image/png",image/heic,4174264
+Current,image/heic,image/heic,4174264
+Current,"image/*,image/heic",image/heic,4174264
+Current,".jpg,.jpeg,.png",image/heic,4174264
+Current,.heic,image/heic,4174264
+Current,"image/jpeg,image/heic",image/heic,4174264
+Current,"image/png,image/jpeg",image/heic,4174264
+Current,image/webp,image/heic,4174264
+Current,"image/*,.heic,.heif",image/heic,4174264

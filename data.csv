@@ -1,0 +1,103 @@
+accept,picked,picked_bytes,received_type,received_bytes,result
+"",moving.gif,25802,image/gif,25802,as picked
+"",photo.heic,4174263,image/heic,4174263,as picked
+"",photo.jpg,5746012,image/jpeg,5746012,as picked
+"",pic.avif,544968,image/avif,544968,as picked
+"",pic.webp,317646,image/webp,317646,as picked
+"",shot.png,2213481,image/png,2213481,as picked
+"image/*",moving.gif,25802,image/gif,25802,as picked
+"image/*",photo.heic,4174263,image/heic,4174263,as picked
+"image/*",photo.jpg,5746012,image/jpeg,5746012,as picked
+"image/*",pic.avif,544968,image/avif,544968,as picked
+"image/*",pic.webp,317646,image/webp,317646,as picked
+"image/*",shot.png,2213481,image/png,2213481,as picked
+"image/*,image/heic",moving.gif,25802,image/gif,25802,as picked
+"image/*,image/heic",photo.heic,4174263,image/heic,4174263,as picked
+"image/*,image/heic",photo.jpg,5746012,image/jpeg,5746012,as picked
+"image/*,image/heic",pic.avif,544968,image/avif,544968,as picked
+"image/*,image/heic",pic.webp,317646,image/webp,317646,as picked
+"image/*,image/heic",shot.png,2213481,image/png,2213481,as picked
+"image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic",moving.gif,25802,image/gif,25802,as picked
+"image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic",photo.heic,4174263,image/heic,4174263,as picked
+"image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic",photo.jpg,5746012,image/jpeg,5746012,as picked
+"image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic",pic.avif,544968,image/avif,544968,as picked
+"image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic",pic.webp,317646,image/webp,317646,as picked
+"image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic",shot.png,2213481,image/png,2213481,as picked
+"image/webp",moving.gif,25802,image/gif,25802,as picked
+"image/webp",photo.heic,4174263,image/heic,4174263,as picked
+"image/webp",photo.jpg,5746012,image/jpeg,5746012,as picked
+"image/webp",pic.avif,544968,image/avif,544968,as picked
+"image/webp",pic.webp,317646,image/webp,317646,as picked
+"image/webp",shot.png,2213481,image/png,2213481,as picked
+"image/jpeg",moving.gif,25802,image/jpeg,9752,converted
+"image/jpeg",photo.heic,4174263,image/jpeg,5897825,converted
+"image/jpeg",photo.jpg,5746012,image/jpeg,5746012,as picked
+"image/jpeg",pic.avif,544968,image/jpeg,551346,converted
+"image/jpeg",pic.webp,317646,image/jpeg,586297,converted
+"image/jpeg",shot.png,2213481,image/jpeg,599012,converted
+"image/jpeg,image/png",moving.gif,25802,image/jpeg,9752,converted
+"image/jpeg,image/png",photo.heic,4174263,image/jpeg,5897825,converted
+"image/jpeg,image/png",photo.jpg,5746012,image/jpeg,5746012,as picked
+"image/jpeg,image/png",pic.avif,544968,image/jpeg,551346,converted
+"image/jpeg,image/png",pic.webp,317646,image/jpeg,586297,converted
+"image/jpeg,image/png",shot.png,2213481,image/png,2213481,as picked
+".jpg,.png",moving.gif,25802,image/jpeg,9752,converted
+".jpg,.png",photo.heic,4174263,image/jpeg,5897825,converted
+".jpg,.png",photo.jpg,5746012,image/jpeg,5746012,as picked
+".jpg,.png",pic.avif,544968,image/jpeg,551346,converted
+".jpg,.png",pic.webp,317646,image/jpeg,586297,converted
+".jpg,.png",shot.png,2213481,image/png,2213481,as picked
+"image/jpeg,image/png,image/webp",moving.gif,25802,image/jpeg,9752,converted
+"image/jpeg,image/png,image/webp",photo.heic,4174263,image/jpeg,5897825,converted
+"image/jpeg,image/png,image/webp",photo.jpg,5746012,image/jpeg,5746012,as picked
+"image/jpeg,image/png,image/webp",pic.avif,544968,image/jpeg,551346,converted
+"image/jpeg,image/png,image/webp",pic.webp,317646,image/webp,317646,as picked
+"image/jpeg,image/png,image/webp",shot.png,2213481,image/png,2213481,as picked
+"image/jpeg,image/png,image/heic",moving.gif,25802,image/jpeg,9752,converted
+"image/jpeg,image/png,image/heic",photo.heic,4174263,image/heic,4174263,as picked
+"image/jpeg,image/png,image/heic",photo.jpg,5746012,image/jpeg,5746012,as picked
+"image/jpeg,image/png,image/heic",pic.avif,544968,image/jpeg,551346,converted
+"image/jpeg,image/png,image/heic",pic.webp,317646,image/jpeg,586297,converted
+"image/jpeg,image/png,image/heic",shot.png,2213481,image/png,2213481,as picked
+"image/png",moving.gif,25802,image/png,4729,converted
+"image/png",photo.heic,4174263,image/png,20169193,converted
+"image/png",photo.jpg,5746012,image/png,20298752,converted
+"image/png",pic.avif,544968,image/png,1967470,converted
+"image/png",pic.webp,317646,image/png,2015690,converted
+"image/png",shot.png,2213481,image/png,2213481,as picked
+"image/png,image/jpeg",moving.gif,25802,image/png,4729,converted
+"image/png,image/jpeg",photo.heic,4174263,image/png,20169193,converted
+"image/png,image/jpeg",photo.jpg,5746012,image/jpeg,5746012,as picked
+"image/png,image/jpeg",pic.avif,544968,image/png,1967470,converted
+"image/png,image/jpeg",pic.webp,317646,image/png,2015690,converted
+"image/png,image/jpeg",shot.png,2213481,image/png,2213481,as picked
+"image/gif",moving.gif,25802,image/gif,25802,as picked
+"image/gif",photo.heic,4174263,image/gif,10010802,converted
+"image/gif",photo.jpg,5746012,image/gif,9943574,converted
+"image/gif",pic.avif,544968,image/gif,969458,converted
+"image/gif",pic.webp,317646,image/gif,983669,converted
+"image/gif",shot.png,2213481,image/gif,978633,converted
+"image/gif,image/jpeg,image/png",moving.gif,25802,image/gif,25802,as picked
+"image/gif,image/jpeg,image/png",photo.heic,4174263,image/gif,10010802,converted
+"image/gif,image/jpeg,image/png",photo.jpg,5746012,image/jpeg,5746012,as picked
+"image/gif,image/jpeg,image/png",pic.avif,544968,image/gif,969458,converted
+"image/gif,image/jpeg,image/png",pic.webp,317646,image/gif,983669,converted
+"image/gif,image/jpeg,image/png",shot.png,2213481,image/png,2213481,as picked
+"image/heic",moving.gif,25802,image/heic,4566,converted
+"image/heic",photo.heic,4174263,image/heic,4174263,as picked
+"image/heic",photo.jpg,5746012,image/heic,3957816,converted
+"image/heic",pic.avif,544968,image/heic,485060,converted
+"image/heic",pic.webp,317646,image/heic,485113,converted
+"image/heic",shot.png,2213481,image/heic,484371,converted
+"image/heic,image/jpeg",moving.gif,25802,image/heic,4566,converted
+"image/heic,image/jpeg",photo.heic,4174263,image/heic,4174263,as picked
+"image/heic,image/jpeg",photo.jpg,5746012,image/jpeg,5746012,as picked
+"image/heic,image/jpeg",pic.avif,544968,image/heic,485060,converted
+"image/heic,image/jpeg",pic.webp,317646,image/heic,485113,converted
+"image/heic,image/jpeg",shot.png,2213481,image/heic,484371,converted
+"image/avif",moving.gif,25802,image/avif,3327,converted
+"image/avif",photo.heic,4174263,image/avif,3907278,converted
+"image/avif",photo.jpg,5746012,image/avif,3829028,converted
+"image/avif",pic.avif,544968,image/avif,544968,as picked
+"image/avif",pic.webp,317646,image/avif,490570,converted
+"image/avif",shot.png,2213481,image/avif,544968,converted

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Safari does to a photo before your site gets it</title>
+<meta name="description" content="Safari converts photos on their way into a file input, and your accept list decides into what. {{LISTS}} lists and six kinds of pictures, measured, with a field to try on your own phone.">
+<link rel="canonical" href="https://imagera.ai/labs/safari-photo-uploads">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://imagera.ai/labs/safari-photo-uploads">
+<meta property="og:title" content="What Safari does to a photo before your site gets it">
+<meta property="og:description" content="Your accept list decides whether an iPhone photo arrives as a 4 MB HEIC, a 6 MB JPEG, a 10 MB GIF or a 20 MB PNG. All of it in one table.">
+<meta property="og:image" content="{{SHARE}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+	<h1>What Safari does to a photo before your site gets it</h1>
+	<p class="lead">Somebody picks an iPhone photo in your form. Your site may receive a different file: Safari on the Mac reads the <code>accept</code> list of the input and converts the picture first. We gave {{LISTS}} lists six kinds of pictures each, and {{CHANGED}} of the {{CELLS}} files came out as something else. <a href="#iphone">On an iPhone</a> a switch in the photo picker decides.</p>
+</header>
+
+<div class="wrap">
+	<div id="kinds" role="group" aria-label="Kind of picture" aria-controls="table">{{KINDS}}</div>
+	<table id="table" data-show="heic">
+		<caption>Measured on 28 December 2026 in the WebKit of macOS 27.2, the engine of Safari 27.2. None of these {{CELLS}} files went through a phone. The HEIC is a 12-megapixel iPhone photo. The numbers are also in <a href="https://github.com/alexadams6ix/safari-photo-uploads/blob/main/data.csv">a CSV file</a>.</caption>
+		<colgroup><col class="list"></colgroup>
+		<thead><tr><th scope="col">Your accept list</th>{{HEAD}}</tr></thead>
+{{BODY}}	</table>
+</div>
+
+<div class="try">
+	<div>
+		<h2>Try it on your own phone or Mac</h2>
+		<p>Take a list, choose a photo, and see the file a site would get. The photo stays on your device: this page has no upload.</p>
+		<div class="ask">
+			<label for="list">accept</label>
+			<select id="list">{{OPTIONS}}</select>
+			<button id="choose" type="button">Choose a photo</button>
+			<input id="file" type="file" hidden>
+		</div>
+	</div>
+	<dl id="got" aria-live="polite" aria-atomic="true"><dt>Your file</dt><dd>not chosen yet</dd></dl>
+</div>
+
+<div class="notes">
+	<section class="wide">
+		<h2>Which list to write</h2>
+		<div class="recipes">
+			<div>
+				<pre>accept="image/jpeg, image/png"</pre>
+				<p>You only read JPEG and PNG. JPEG has to stand first. From a Mac, an iPhone photo then arrives as a JPEG, and a PNG stays a PNG.</p>
+			</div>
+			<div>
+				<pre>accept="image/jpeg, image/png, image/webp, image/gif, image/avif, image/heic"</pre>
+				<p>You read all six. None of them gets converted, because each one is on the list. A TIFF still becomes a JPEG, the first type you name.</p>
+			</div>
+			<div>
+				<pre>accept="image/*"</pre>
+				<p>You want the originals and look at each file yourself. Expect HEIC, and TIFF or camera files too.</p>
+			</div>
+		</div>
+	</section>
+	<section>
+		<h2>GIF or PNG first makes photos huge</h2>
+		<p>In the alphabetical list <code>image/gif, image/jpeg, image/png</code> GIF comes first, and a 4.2 MB iPhone photo arrived as a 10.0 MB GIF with 256 colours. With <code>image/png, image/jpeg</code> it was a 20.2 MB PNG, with JPEG first a 5.9 MB JPEG. If your form has a size limit, people see “file too large” for a photo that was small enough.</p>
+	</section>
+	<section>
+		<h2>HEIC first turns other pictures into HEIC</h2>
+		<p>With <code>image/heic, image/jpeg</code> a PNG, a WebP, a GIF and an AVIF all arrived as HEIC, which Chrome can’t draw. Name JPEG first and HEIC after it.</p>
+	</section>
+	<section>
+		<h2>Animations stop</h2>
+		<p>An animated GIF arrives as a still picture as soon as <code>image/gif</code> is missing from your list, and an animated WebP as soon as <code>image/webp</code> is missing. Nobody gets a warning, neither the visitor nor your code.</p>
+	</section>
+	<section>
+		<h2>Transparent parts turn white</h2>
+		<p>A PNG logo with a transparent background, picked in a field that only names <code>image/jpeg</code>, came out on white.</p>
+	</section>
+	<section>
+		<h2>The GPS position stays in the photo</h2>
+		<p>The new JPEG still held the EXIF data of the original: camera, time and GPS position. Converting is no privacy step. If you publish what people upload, take that data out yourself.</p>
+	</section>
+	<section>
+		<h2>The name changes</h2>
+		<p><code>photo.heic</code> arrived as <code>photowzkjYc.jpg</code>. Safari adds six random letters or digits, so the same photo has another name each time.</p>
+	</section>
+	<section>
+		<h2>The rule behind the table</h2>
+		<p>Safari takes the first type on your list that it can write, and converts every picture whose type is not on the list into that. It can write JPEG, PNG, GIF, HEIC, AVIF, TIFF and BMP. It can’t write WebP, so <code>image/webp</code> alone changes nothing, and <code>image/webp, image/jpeg</code> gives JPEGs. <code>image/*</code> anywhere on the list switches converting off.</p>
+		<p>You can read it in WebKit’s code: <a href="https://github.com/WebKit/WebKit/blob/main/Source/WebCore/platform/graphics/cg/ImageUtilitiesCG.cpp">findImagesForTranscoding</a> picks the files, <a href="https://github.com/WebKit/WebKit/blob/main/Source/WebCore/platform/MIMETypeRegistry.cpp">preferredImageMIMETypeForEncoding</a> picks the type. The Mac has done this <a href="https://github.com/WebKit/WebKit/commit/1fd3fe3f407ad3cbc9fde83b03a9a0641e6d3e58">since 2020</a>. Until <a href="https://commits.webkit.org/305283@main">January 2026</a> the list <code>image/*, image/heic</code> turned a PNG into a HEIC too, and people with an older Safari may still send you those.</p>
+	</section>
+	<section id="iphone">
+		<h2>On an iPhone</h2>
+		<p>There the photo picker does the converting, and it has a switch of its own: Options, then Format. We picked the same HEIC again and again in Apple’s iPhone simulator (iOS 27.2). On Automatic and on Most Compatible all 15 lists we tried gave a JPEG, even <code>image/heic</code>. On Current all 11 lists we tried gave the HEIC, even <code>image/jpeg</code>. iOS remembered the last choice.</p>
+		<p>So a field that only names JPEG can still get a HEIC. A simulator is not a phone, and we didn’t test photos that come from the camera or from Choose File. The field above shows what yours does.</p>
+	</section>
+	<section>
+		<h2>Everybody else</h2>
+		<p>Chrome 159 on the same Mac handed over the file as it was with every list we tried, and it can’t draw a HEIC. So the list is a hint and not a check. Look at the first bytes, on your server too:</p>
+<pre tabindex="0" role="region" aria-label="Code: what kind of file it is">const head = new Uint8Array(await file.slice(0, 512).arrayBuffer())
+const text = String.fromCharCode(...head)
+
+// HEIC and AVIF begin with a list of names, four letters each
+const names = text.slice(4, 8) === 'ftyp'
+	? text.slice(8, head[2] * 256 + head[3]).match(/.{4}/gs) ?? []
+	: []
+
+const kind =
+	text.startsWith('\xff\xd8\xff') ? 'jpeg' :
+	text.startsWith('\x89PNG\r\n\x1a\n') ? 'png' :
+	/^GIF8[79]a/.test(text) ? 'gif' :
+	/^RIFF.{4}WEBP/s.test(text) ? 'webp' :
+	names.includes('avif') ? 'avif' :
+	names.includes('heic') || names.includes('heix') ? 'heic' :
+	'something else'</pre>
+	</section>
+	<section>
+		<h2>How we measured</h2>
+		<p>A small program opens a page in the WebKit of macOS and answers its file picker with one picture after another, then compares the bytes. Safari’s own file picker may grey out some of these files. The animated WebP, the transparent logo, the EXIF data and Chrome were single tries by hand. We didn’t measure files that are dropped on the field, and we didn’t measure Firefox.</p>
+		<p>The program, the numbers and this page are <a href="https://github.com/alexadams6ix/safari-photo-uploads">open on GitHub</a> under the MIT licence. If your macOS gives another table, please send it to us. We wrote it with an AI coding assistant, Claude Code.</p>
+		<p>Made by the team of <a href="https://imagera.ai">Imagera</a>, an AI studio for pictures and films. We ran into this while building our own upload window.</p>
+	</section>
+</div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

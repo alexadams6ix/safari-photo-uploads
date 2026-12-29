@@ -1,0 +1,29 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test
+      - name: index.html is built from page.html and data.csv
+        run: python3 build.py && git diff --exit-code index.html
+  measure:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: The program compiles, and answers for one PNG
+        run: |
+          mkdir pictures
+          sips -s format png /System/Library/CoreServices/DefaultDesktop.heic --out pictures/shot.png -Z 400
+          swiftc -O test/measure.swift -o measure
+          sw_vers
+          set -o pipefail
+          perl -e 'alarm 150; exec @ARGV' ./measure pictures | tee now.csv
+          test "$(wc -l < now.csv)" -eq 18
+          grep -q '^"image/png",shot.png,.*,as picked$' now.csv
