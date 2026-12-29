@@ -25,7 +25,7 @@
 <div class="wrap">
 	<div id="kinds" role="group" aria-label="Kind of picture" aria-controls="table"><button type="button" data-k="heic" aria-pressed="true">HEIC</button><button type="button" data-k="jpeg" aria-pressed="false">JPEG</button><button type="button" data-k="png" aria-pressed="false">PNG</button><button type="button" data-k="webp" aria-pressed="false">WebP</button><button type="button" data-k="gif" aria-pressed="false">GIF</button><button type="button" data-k="avif" aria-pressed="false">AVIF</button></div>
 	<table id="table" data-show="heic">
-		<caption>Measured on 28 December 2026 in the WebKit of macOS 27.2, the engine of Safari 27.2. None of these 102 files went through a phone. The HEIC is a 12-megapixel iPhone photo. The numbers are also in <a href="https://github.com/alexadams6ix/safari-photo-uploads/blob/main/data.csv">a CSV file</a>.</caption>
+		<caption>Measured on 28 December 2026 in the WebKit of macOS 27.2, the engine of Safari 27.2. Dropping the pictures on the field gave the same 102 files. In Safari’s file window only a HEIC gets this far: people can pick one as soon as the list names a type Safari can write. Any other picture has to be on the list. None of the files went through a phone. The HEIC is a 12-megapixel iPhone photo. The numbers are also in <a href="https://github.com/alexadams6ix/safari-photo-uploads/blob/main/data.csv">a CSV file</a>.</caption>
 		<colgroup><col class="list"></colgroup>
 		<thead><tr><th scope="col">Your accept list</th><th scope="col" data-k="heic">HEIC <span>4.2 MB</span></th><th scope="col" data-k="jpeg">JPEG <span>5.7 MB</span></th><th scope="col" data-k="png">PNG <span>2.2 MB</span></th><th scope="col" data-k="webp">WebP <span>318 KB</span></th><th scope="col" data-k="gif">GIF, animated <span>26 KB</span></th><th scope="col" data-k="avif">AVIF <span>545 KB</span></th></tr></thead>
 <tbody>
@@ -134,7 +134,7 @@
 	</section>
 	<section>
 		<h2>Everybody else</h2>
-		<p>Chrome 159 on the same Mac handed over the file as it was with every list we tried, and it can’t draw a HEIC. So the list is a hint and not a check. Look at the first bytes, on your server too:</p>
+		<p>Chrome 159 on the same Mac handed over the file as it was with every list we tried, and it can’t draw a HEIC. A PDF dropped on a field that only names <code>image/jpeg</code> came through too, in Safari’s engine. So the list is a hint and not a check. Look at the first bytes, on your server too:</p>
 <pre tabindex="0" role="region" aria-label="Code: what kind of file it is">const head = new Uint8Array(await file.slice(0, 512).arrayBuffer())
 const text = String.fromCharCode(...head)
 
@@ -154,7 +154,7 @@ const kind =
 	</section>
 	<section>
 		<h2>How we measured</h2>
-		<p>A small program opens a page in the WebKit of macOS and answers its file picker with one picture after another, then compares the bytes. Safari’s own file picker may grey out some of these files. The animated WebP, the transparent logo, the EXIF data and Chrome were single tries by hand. We didn’t measure files that are dropped on the field, and we didn’t measure Firefox.</p>
+		<p>A small program opens a page in the WebKit of macOS and answers its file picker with one picture after another, then compares the bytes. A second one drops the same pictures on the field. For what people can pick, we read which file endings WebKit gives to the file window for each list. The animated WebP, the transparent logo, the EXIF data and Chrome were single tries by hand. We didn’t measure Firefox.</p>
 		<p>The program, the numbers and this page are <a href="https://github.com/alexadams6ix/safari-photo-uploads">open on GitHub</a> under the MIT licence. If your macOS gives another table, please send it to us. We wrote it with an AI coding assistant, Claude Code.</p>
 		<p>Made by the team of <a href="https://imagera.ai">Imagera</a>, an AI studio for pictures and films. We ran into this while building our own upload window.</p>
 	</section>

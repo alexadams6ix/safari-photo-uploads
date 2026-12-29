@@ -29,7 +29,7 @@ swiftc -O test/measure.swift -o measure
 ./measure pictures > data.csv
 ```
 
-It takes about ten seconds, opens a window outside the screen, compares the bytes, and sends nothing anywhere. If your macOS gives another table than
+It takes about ten seconds. `test/drop.swift` works the same way and drops the pictures on the field, which takes about a minute. Each opens a window outside the screen, compares the bytes, and sends nothing anywhere. If your macOS gives another table than
 ours, please open an issue with the file and the version.
 
 ## Change the page
@@ -43,7 +43,8 @@ node --test
 
 ## What we didn't test
 
-A real iPhone, dropping files on the field, Safari's own file picker (the program answers it, so nothing is greyed out), and Firefox.
+A real iPhone, and Firefox. The program answers Safari's file window itself. For what people can pick there we read `_allowedFileExtensions`, the endings
+that WebKit gives to the window: everything on the list, plus HEIC as soon as the list names a type Safari can write.
 The numbers for the iPhone come from Apple's simulator and from one HEIC. The transparent logo, the EXIF data and Chrome were single tries
 by hand.
 
